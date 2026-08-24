@@ -2,7 +2,7 @@ import flet as ft
 
 from vidsaver.app.context import AppContext, run_bus
 from vidsaver.app.router import Route, RouteState
-from vidsaver.config.constants import WIDE_LAYOUT_BREAKPOINT
+from vidsaver.config.constants import APP_TITLE, WIDE_LAYOUT_BREAKPOINT
 from vidsaver.core.events import (
     DownloadCompleted,
     DownloadFailed,
@@ -13,7 +13,7 @@ from vidsaver.core.events import (
     ThemeChanged,
 )
 from vidsaver.ui.navigation import navigation_bar_for, navigation_rail_for
-from vidsaver.ui.theme import current_palette
+from vidsaver.ui.theme import apply_page_theme, current_palette
 
 
 class AppShell:
@@ -23,18 +23,24 @@ class AppShell:
         self.page = page
         self.ctx = AppContext(page)
 
-    async def start_async(self) -> None:
-        """Async initialization only — render is done synchronously in create_app."""
+    async def start(self) -> None:
         page = self.page
+        page.title = APP_TITLE
+        page.padding = 0
+        page.spacing = 0
+
+        apply_page_theme(page, self.ctx.settings.theme_mode)
+
         if not self.ctx_is_android():
             page.window.width = 1100
             page.window.height = 760
             page.window.min_width = 420
             page.window.min_height = 640
-            page.update()
 
         await self.ctx.initialize()
         run_bus(self.ctx)
+
+        page.render(RootView, ctx=self.ctx)
 
     def ctx_is_android(self) -> bool:
         import sys
@@ -138,32 +144,6 @@ def RootView(ctx: AppContext):
         )
 
     palette = current_palette(ctx.page)
-
-    import os
-
-    if os.environ.get("VIDSAVER_DEBUG_BISECT"):
-        red_direct = ft.Container(
-            content=ft.Text("A: direct in Row", size=16, color="#FFFFFF"),
-            bgcolor="#CC0000",
-            padding=16,
-            width=220,
-        )
-        green_in_safe = ft.Container(
-            content=ft.Text("B: inside SafeArea", size=16, color="#FFFFFF"),
-            bgcolor="#00AA00",
-            padding=16,
-            width=220,
-        )
-        body = ft.Row(
-            controls=[
-                navigation_rail_for(route, navigate, palette),
-                red_direct,
-                ft.Container(content=ft.SafeArea(content=green_in_safe, bottom=False), expand=True),
-            ],
-            spacing=0,
-            expand=True,
-        )
-        return ft.Container(content=body, expand=True, bgcolor=palette.window_bg)
 
     if wide:
         body = ft.Row(

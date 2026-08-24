@@ -12,8 +12,10 @@ Vidsaver is a Flet-based video downloader for saving videos from supported socia
   Movies/Vidsaver
   ```
 - Android videos appear in Gallery without broad storage access or a media scan.
-- Downloads list with video metadata, file size, platform chip, play action, and delete confirmation.
+- Downloads list with video metadata, file size, platform chip, play action, delete confirmation, and platform filters.
 - Built-in video playback with `flet-video`.
+- Light/dark/system themes with bundled Space Grotesk + Inter typography.
+- Settings persistence (theme mode, auto-paste) in the app data directory.
 - Android APK release builds target `arm64-v8a`.
 - GitHub Releases attach:
   ```text
@@ -37,10 +39,33 @@ Vidsaver is a Flet-based video downloader for saving videos from supported socia
 - Python 3.12+
 - Flet 0.86.x
 - flet-video
-- [flet-media-scanner](https://pypi.org/project/flet-media-scanner/) (published PyPI extension)
+- [flet-media-scanner](https://pypi.org/project/flet-media-scanner/) 1.7+ (published PyPI extension)
 - yt-dlp
-- requests
 - uv
+
+## Architecture
+
+Vidsaver 2.x is a layered app under `src/vidsaver/`:
+
+```text
+src/
+|-- main.py                  # minimal entry point
+`-- vidsaver/
+    |-- app/                 # AppContext composition root, shell, router
+    |-- config/              # constants + persisted settings
+    |-- core/                # typed events, thread-safe EventBus, error taxonomy
+    |-- models/              # frozen dataclasses (platform, download task, media item)
+    |-- repositories/        # metadata JSON store + MediaStore inventory merge
+    |-- services/            # yt-dlp orchestration, MediaStore, clipboard, paths
+    `-- ui/                  # design system, components, views (Home/Downloads/Player/Settings)
+```
+
+Key ideas:
+
+- **EventBus** decouples the download worker thread from the UI loop; every subscriber handler runs on the UI loop via `call_soon_threadsafe`.
+- **Repositories** own persistence. Metadata stays a flat `{display_name: record}` JSON mapping with a reserved `_schema` marker so v1 libraries migrate losslessly.
+- **MediaStore wins**: on Android, saved records are reconciled against the MediaStore inventory on every library load, pruning deleted items while keeping enrichment fields (platform, URL, date).
+- The only module that talks to `flet-media-scanner` is `services/media_store_service.py`; desktop platforms get a no-op implementation.
 
 ## Project Structure
 
@@ -49,15 +74,16 @@ Vidsaver is a Flet-based video downloader for saving videos from supported socia
 |-- .github/workflows/
 |   |-- all-builds.yml
 |   `-- generate-android-keystore.yml
+|-- assets/
+|   `-- fonts/                # Space Grotesk + Inter (OFL licensed)
 |-- src/
 |   |-- assets/
 |   |   |-- icon.png
 |   |   `-- splash_android.png
 |   |-- cookies.txt
-|   |-- downloader.py
-|   |-- library.py
 |   |-- main.py
-|   `-- player.py
+|   `-- vidsaver/
+|-- tests/
 |-- pyproject.toml
 `-- README.md
 ```
@@ -76,9 +102,19 @@ Run as a web app:
 uv run flet run --web
 ```
 
+## Tests And Lint
+
+```bash
+uv run pytest -q        # unit tests (repositories, event bus, models, settings, errors)
+uv run ruff check src tests
+uv run ruff format src tests
+```
+
+Android-only code paths (MediaStore publishing, permission gating) are covered by pure-Python tests around them; device behavior should be smoke-tested on a real phone before releases.
+
 ## Android Permissions
 
-The normal Android 13+ download flow does not request storage or media permissions. Vidsaver downloads into app-private staging storage, then publishes the finished video through Android MediaStore.
+On Android 13+, Vidsaver requests media permissions at startup via `flet-media-scanner` (`check_permissions` / `request_permissions`). Downloads go into app-private staging storage, then publish through Android MediaStore.
 
 ```toml
 "android.permission.INTERNET" = true
@@ -109,15 +145,15 @@ The main release workflow is:
 It runs only when a version tag is pushed:
 
 ```bash
-git tag v1.3.3
-git push origin v1.3.3
+git tag v2.0.0
+git push origin v2.0.0
 ```
 
 To delete a tag locally and remotely (if you need to recreate/re-tag):
 
 ```bash
-git tag -d v1.3.3
-git push origin :refs/tags/v1.3.3
+git tag -d v2.0.0
+git push origin :refs/tags/v2.0.0
 ```
 
 Normal pushes to `main` do not run the heavy release build.
@@ -146,15 +182,6 @@ ANDROID_KEYSTORE_BASE64
 ANDROID_KEYSTORE_PASSWORD
 ANDROID_KEY_PASSWORD
 ANDROID_KEY_ALIAS
-```
-
-The workflow decodes the keystore and signs the APK with:
-
-```bash
---android-signing-key-store upload-keystore.jks
---android-signing-key-store-password "$ANDROID_KEYSTORE_PASSWORD"
---android-signing-key-password "$ANDROID_KEY_PASSWORD"
---android-signing-key-alias "$ANDROID_KEY_ALIAS"
 ```
 
 If these secrets are missing, Android release builds fail intentionally instead of publishing a debug-signed APK.
