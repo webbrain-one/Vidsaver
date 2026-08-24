@@ -52,7 +52,7 @@ def media_card(
 
     return ft.Card(
         elevation=1.5,
-        color=palette.surface_base,
+        bgcolor=palette.surface_base,
         content=ft.Container(
             content=ft.Row(
                 controls=[
@@ -112,7 +112,7 @@ def download_progress_card(palette: Palette, task) -> ft.Card:
 
     return ft.Card(
         elevation=1.5,
-        color=palette.surface_elevated,
+        bgcolor=palette.surface_elevated,
         content=ft.Container(
             content=ft.Column(
                 controls=[
@@ -121,7 +121,7 @@ def download_progress_card(palette: Palette, task) -> ft.Card:
                             ft.Icon(
                                 ft.Icons.DOWNLOADING_ROUNDED
                                 if task.status == DownloadStatus.DOWNLOADING
-                                else ft.Icons.DOWNLOAD_CIRCLE_OUTLINED,
+                                else ft.Icons.DOWNLOAD_ROUNDED,
                                 color=color,
                                 size=20,
                             ),
