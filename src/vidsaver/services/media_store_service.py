@@ -78,9 +78,7 @@ class AndroidMediaStoreService(_BaseMediaStoreService):
         if self._scanner is None:
             from flet_media_scanner.media_scanner import SaveResult
 
-            return SaveResult(
-                error=self.init_error or "MediaStore service is not available."
-            )
+            return SaveResult(error=self.init_error or "MediaStore service is not available.")
         return await self._scanner.save_video(file_path, file_name=file_name, album=ALBUM)
 
     async def list_videos(self, album: str = ALBUM) -> list[dict]:

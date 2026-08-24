@@ -35,8 +35,7 @@ def merge_store_inventory(
             **existing,
             "platform": existing.get("platform") or "Video",
             "url": existing.get("url") or "",
-            "date": existing.get("date")
-            or datetime.fromtimestamp(created_at).strftime("%d %b %Y"),
+            "date": existing.get("date") or datetime.fromtimestamp(created_at).strftime("%d %b %Y"),
             "created_at": existing.get("created_at") or created_at,
             "content_uri": video["content_uri"],
             "display_name": name,
@@ -75,8 +74,6 @@ def sort_items(items: list[MediaItem]) -> list[MediaItem]:
 
 def load_items_from_records(records: dict[str, dict]) -> list[MediaItem]:
     items = [
-        MediaItem.from_record(key, record)
-        for key, record in records.items()
-        if is_video_file(key)
+        MediaItem.from_record(key, record) for key, record in records.items() if is_video_file(key)
     ]
     return sort_items(items)

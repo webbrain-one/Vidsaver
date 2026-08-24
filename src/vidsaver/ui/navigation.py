@@ -8,7 +8,9 @@ NAV_ORDER = (Route.HOME, Route.DOWNLOADS, Route.SETTINGS)
 
 def _destinations():
     return [
-        ft.NavigationBarDestination(icon=ft.Icons.HOME_OUTLINED, selected_icon=ft.Icons.HOME_FILLED, label="Home"),
+        ft.NavigationBarDestination(
+            icon=ft.Icons.HOME_OUTLINED, selected_icon=ft.Icons.HOME_FILLED, label="Home"
+        ),
         ft.NavigationBarDestination(
             icon=ft.Icons.FILE_DOWNLOAD_OUTLINED,
             selected_icon=ft.Icons.FILE_DOWNLOAD_ROUNDED,

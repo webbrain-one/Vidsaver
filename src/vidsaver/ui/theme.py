@@ -116,11 +116,15 @@ def headline_sm(palette: Palette, color: str | None = None) -> ft.TextStyle:
 
 
 def body_md(palette: Palette, color: str | None = None) -> ft.TextStyle:
-    return ft.TextStyle(size=14, weight=ft.FontWeight.W_400, color=color or palette.text, font_family=FONT_BODY)
+    return ft.TextStyle(
+        size=14, weight=ft.FontWeight.W_400, color=color or palette.text, font_family=FONT_BODY
+    )
 
 
 def body_sm(palette: Palette, color: str | None = None) -> ft.TextStyle:
-    return ft.TextStyle(size=12, weight=ft.FontWeight.W_400, color=color or palette.text, font_family=FONT_BODY)
+    return ft.TextStyle(
+        size=12, weight=ft.FontWeight.W_400, color=color or palette.text, font_family=FONT_BODY
+    )
 
 
 def label_sm(palette: Palette, color: str | None = None) -> ft.TextStyle:

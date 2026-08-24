@@ -2,7 +2,7 @@ import flet as ft
 
 from vidsaver.models.media import MediaItem
 from vidsaver.models.platform import platform_by_name
-from vidsaver.ui.theme import Palette, body_sm
+from vidsaver.ui.theme import Palette
 
 
 def media_card(
@@ -135,7 +135,9 @@ def download_progress_card(palette: Palette, task) -> ft.Card:
                                 overflow=ft.TextOverflow.ELLIPSIS,
                             ),
                             ft.Container(
-                                content=ft.Text(label.upper(), size=10, weight=ft.FontWeight.W_600, color=color),
+                                content=ft.Text(
+                                    label.upper(), size=10, weight=ft.FontWeight.W_600, color=color
+                                ),
                                 bgcolor=ft.Colors.with_opacity(0.15, color),
                                 border_radius=999,
                                 padding=ft.Padding(left=8, right=8, top=3, bottom=3),

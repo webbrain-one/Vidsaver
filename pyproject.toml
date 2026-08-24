@@ -24,6 +24,8 @@ dev = [
     "flet-cli==0.86.5",
     "flet-desktop==0.86.5",
     "flet-web==0.86.5",
+    "pytest>=9.1.1",
+    "ruff>=0.16.4",
 ]
 
 [tool.flet]
@@ -58,3 +60,15 @@ dependencies = [
 
 [tool.flet.extensions]
 flet_media_scanner = "flet_media_scanner.Extension"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]

@@ -308,9 +308,7 @@ class DownloadService:
 
         if not items:
             message = "; ".join(failures) or "Unable to save the video."
-            self.active_task = self.active_task.with_status(
-                DownloadStatus.FAILED, error=message
-            )
+            self.active_task = self.active_task.with_status(DownloadStatus.FAILED, error=message)
             self.bus.publish(DownloadFailed(self.active_task))
             self.bus.publish(NotifyUser(message, is_error=True))
             return

@@ -1,7 +1,7 @@
 import flet as ft
 
 from vidsaver.app.context import AppContext, run_bus
-from vidsaver.app.router import Route, RouteState, NAV_ROUTES
+from vidsaver.app.router import Route, RouteState
 from vidsaver.config.constants import APP_TITLE, WIDE_LAYOUT_BREAKPOINT
 from vidsaver.core.events import (
     DownloadCompleted,
@@ -91,9 +91,7 @@ def RootView(ctx: AppContext):
             ctx.bus.subscribe(ThemeChanged, lambda e: set_theme_tick(lambda p: p + 1)),
         ]
         toast_subs_ref.current = [
-            ctx.bus.subscribe(
-                NotifyUser, lambda e: _toast(ctx.page, e.message, e.is_error)
-            ),
+            ctx.bus.subscribe(NotifyUser, lambda e: _toast(ctx.page, e.message, e.is_error)),
         ]
         old_resized_ref.current = ctx.page.on_resized
         ctx.page.on_resized = on_resized

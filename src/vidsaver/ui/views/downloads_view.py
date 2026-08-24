@@ -30,9 +30,7 @@ def DownloadsView(
             available_platforms.append(item.platform)
 
     filtered_items = [
-        item
-        for item in items
-        if platform_filter is None or item.platform == platform_filter
+        item for item in items if platform_filter is None or item.platform == platform_filter
     ]
 
     async def load_data():
@@ -77,10 +75,9 @@ def DownloadsView(
         if item is None:
             return
         try:
-            deleted = await ctx.metadata.delete_item(item, ctx.media_store)
+            await ctx.metadata.delete_item(item, ctx.media_store)
         except Exception as exc:
             print(f"[VidSaver] delete failed: {exc}")
-            deleted = False
 
     ft.use_dialog(
         ft.AlertDialog(
@@ -116,7 +113,9 @@ def DownloadsView(
                     content=ft.Text(
                         value if value else "All",
                         size=12,
-                        weight=ft.FontWeight.W_600 if platform_filter == value else ft.FontWeight.W_400,
+                        weight=ft.FontWeight.W_600
+                        if platform_filter == value
+                        else ft.FontWeight.W_400,
                         color=(
                             palette.on_accent if platform_filter == value else palette.text_muted
                         ),

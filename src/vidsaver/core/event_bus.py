@@ -2,7 +2,8 @@ import asyncio
 import queue
 import threading
 from collections import defaultdict
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
 
 class EventBus:
@@ -58,9 +59,12 @@ class EventBus:
 
     async def pump(self) -> None:
         while True:
-            event = await self._async_queue.get()
-            for handler in tuple(self._handlers.get(type(event), ())):
-                try:
-                    handler(event)
-                except Exception as exc:
-                    print(f"[Vidsaver] event handler error ({type(event).__name__}): {exc}")
+            await self.pump_once()
+
+    async def pump_once(self) -> None:
+        event = await self._async_queue.get()
+        for handler in tuple(self._handlers.get(type(event), ())):
+            try:
+                handler(event)
+            except Exception as exc:
+                print(f"[Vidsaver] event handler error ({type(event).__name__}): {exc}")

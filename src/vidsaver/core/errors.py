@@ -45,9 +45,18 @@ def map_ytdlp_error(exc: Exception) -> VidsaverError:
     lowered = detail.lower()
 
     network_markers = (
-        "timed out", "timeout", "temporary failure", "name or service not known",
-        "getaddrinfo", "connection reset", "connection refused", "network",
-        "no internet", "unreachable", "ssl", "certificate verify",
+        "timed out",
+        "timeout",
+        "temporary failure",
+        "name or service not known",
+        "getaddrinfo",
+        "connection reset",
+        "connection refused",
+        "network",
+        "no internet",
+        "unreachable",
+        "ssl",
+        "certificate verify",
     )
     if isinstance(exc, __import__("yt_dlp").utils.DownloadError):
         for marker in network_markers:

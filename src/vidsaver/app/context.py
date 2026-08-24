@@ -20,9 +20,7 @@ class AppContext:
     def __init__(self, page):
         self.page = page
         self.bus = EventBus()
-        self.settings_repo = SettingsRepository(
-            os.path.join(data_directory(), SETTINGS_FILENAME)
-        )
+        self.settings_repo = SettingsRepository(os.path.join(data_directory(), SETTINGS_FILENAME))
         self.settings: AppSettings = self.settings_repo.load()
 
         self.paths: PlatformPaths | None = None
@@ -48,9 +46,7 @@ class AppContext:
 
         repository = MetadataRepository(self.paths.metadata_path)
         self.metadata = MetadataService(repository, self.bus)
-        self.download_service = DownloadService(
-            self.bus, media_store, repository, self.paths
-        )
+        self.download_service = DownloadService(self.bus, media_store, repository, self.paths)
 
     def apply_theme_mode(self, mode: str, persist: bool = True) -> None:
         from vidsaver.core.events import ThemeChanged

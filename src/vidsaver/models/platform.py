@@ -14,11 +14,21 @@ class Platform:
 
 
 PLATFORMS: tuple[Platform, ...] = (
-    Platform("TikTok", ("tiktok.com", "vm.tiktok.com", "vt.tiktok.com"), ft.Icons.MUSIC_NOTE, "#880E4F", "#F8BBD0"),
+    Platform(
+        "TikTok",
+        ("tiktok.com", "vm.tiktok.com", "vt.tiktok.com"),
+        ft.Icons.MUSIC_NOTE,
+        "#880E4F",
+        "#F8BBD0",
+    ),
     Platform("Instagram", ("instagram.com",), ft.Icons.CAMERA_ALT_OUTLINED, "#6A1B9A", "#E1BEE7"),
-    Platform("YouTube", ("youtube.com", "youtu.be"), ft.Icons.PLAY_CIRCLE_OUTLINE, "#C62828", "#FFCDD2"),
+    Platform(
+        "YouTube", ("youtube.com", "youtu.be"), ft.Icons.PLAY_CIRCLE_OUTLINE, "#C62828", "#FFCDD2"
+    ),
     Platform("Twitter/X", ("twitter.com", "x.com"), ft.Icons.ALTERNATE_EMAIL, "#37474F", "#CFD8DC"),
-    Platform("Facebook", ("facebook.com", "fb.com"), ft.Icons.THUMB_UP_OFF_ALT, "#1565C0", "#BBDEFB"),
+    Platform(
+        "Facebook", ("facebook.com", "fb.com"), ft.Icons.THUMB_UP_OFF_ALT, "#1565C0", "#BBDEFB"
+    ),
 )
 
 GENERIC_PLATFORM = Platform("Video", (), ft.Icons.VIDEO_FILE_OUTLINED, "#1565C0", "#BBDEFB", False)
