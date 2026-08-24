@@ -29,18 +29,35 @@ _RAIL_ITEMS = (
 )
 
 
+def _get_selected_route(e) -> Route:
+    try:
+        if hasattr(e, "data") and e.data is not None and str(e.data).strip() != "":
+            idx = int(e.data)
+            if 0 <= idx < len(NAV_ORDER):
+                return NAV_ORDER[idx]
+    except (ValueError, TypeError):
+        pass
+    if hasattr(e, "control") and getattr(e.control, "selected_index", None) is not None:
+        idx = int(e.control.selected_index)
+        if 0 <= idx < len(NAV_ORDER):
+            return NAV_ORDER[idx]
+    return Route.HOME
+
+
 def navigation_bar_for(active: Route, on_select) -> ft.NavigationBar:
     return ft.NavigationBar(
         destinations=list(_destinations()),
         selected_index=list(NAV_ORDER).index(active),
-        on_change=lambda e: on_select(list(NAV_ORDER)[e.control.selected_index]),
+        on_change=lambda e: on_select(_get_selected_route(e)),
     )
 
 
-def navigation_rail_for(active: Route, on_select, palette: Palette) -> ft.NavigationRail:
+def navigation_rail_for(
+    active: Route, on_select, palette: Palette | None = None
+) -> ft.NavigationRail:
     return ft.NavigationRail(
         selected_index=NAV_ORDER.index(active),
-        on_change=lambda e: on_select(NAV_ORDER[e.control.selected_index]),
+        on_change=lambda e: on_select(_get_selected_route(e)),
         min_extended_width=180,
         extended=True,
         destinations=[
