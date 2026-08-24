@@ -119,6 +119,7 @@ def RootView(ctx: AppContext):
     from vidsaver.ui.views.settings_view import SettingsView
 
     if route == Route.PLAYER:
+        ctx.page.navigation_bar = None
         return ft.Container(
             content=PlayerView(ctx, route_state.data, on_close=go_back),
             expand=True,
@@ -147,6 +148,7 @@ def RootView(ctx: AppContext):
         )
 
     if wide:
+        ctx.page.navigation_bar = None
         body = ft.Row(
             controls=[
                 navigation_rail_for(route, navigate, palette),
@@ -159,20 +161,11 @@ def RootView(ctx: AppContext):
             spacing=0,
             expand=True,
         )
+        return ft.Container(content=body, expand=True, bgcolor=palette.window_bg)
     else:
-        body = ft.Column(
-            controls=[
-                ft.Container(
-                    content=content_view,
-                    expand=True,
-                ),
-                navigation_bar_for(route, navigate),
-            ],
-            spacing=0,
-            expand=True,
-        )
-
-    return ft.Container(content=body, expand=True, bgcolor=palette.window_bg)
+        ctx.page.navigation_bar = navigation_bar_for(route, navigate)
+        root_content = ft.Container(content=content_view, expand=True, bgcolor=palette.window_bg)
+        return ft.SafeArea(content=root_content, top=True, bottom=False)
 
 
 def _toast(page: ft.Page, message: str, is_error: bool) -> None:

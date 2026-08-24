@@ -49,6 +49,7 @@ def navigation_bar_for(active: Route, on_select) -> ft.NavigationBar:
         destinations=list(_destinations()),
         selected_index=list(NAV_ORDER).index(active),
         on_change=lambda e: on_select(_get_selected_route(e)),
+        height=62,
     )
 
 

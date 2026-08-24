@@ -127,16 +127,22 @@ def HomeView(ctx, active_task, refresh_tick: int, palette_tick: int = 0, on_play
                     disabled=busy,
                 ),
                 ft.Button(
-                    "Download",
-                    icon=ft.Icons.DOWNLOAD_ROUNDED,
-                    height=44,
-                    style=ft.ButtonStyle(
-                        bgcolor=palette.accent,
+                    content=ft.Text(
+                        "Downloading..." if busy else "Download",
+                        size=14,
+                        weight=ft.FontWeight.W_600,
                         color=palette.on_accent,
-                        shape=ft.RoundedRectangleBorder(radius=10),
                     ),
+                    icon=ft.Icons.DOWNLOAD_ROUNDED,
+                    icon_color=palette.on_accent,
+                    bgcolor=palette.accent,
+                    height=44,
+                    on_click=lambda _: submit(),
                     disabled=busy,
-                    on_click=lambda e: submit(),
+                    style=ft.ButtonStyle(
+                        shape=ft.RoundedRectangleBorder(radius=12),
+                        padding=ft.Padding(left=20, right=20, top=0, bottom=0),
+                    ),
                 ),
                 progress_section,
                 ft.Text(status_text, size=12, color=palette.text_muted)
@@ -145,11 +151,11 @@ def HomeView(ctx, active_task, refresh_tick: int, palette_tick: int = 0, on_play
                 platform_chips,
                 *recent_section_controls,
             ],
-            spacing=14,
+            spacing=12,
             horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
             scroll=ft.ScrollMode.HIDDEN,
             expand=True,
         ),
-        padding=ft.Padding(left=24, right=24, top=24, bottom=24),
+        padding=ft.Padding(left=20, right=20, top=16, bottom=12),
         expand=True,
     )

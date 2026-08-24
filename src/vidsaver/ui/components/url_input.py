@@ -64,7 +64,8 @@ def url_input(
         focused_border_color=palette.accent,
         bgcolor=palette.surface_inset,
         border_radius=12,
-        content_padding=ft.Padding(left=16, right=12, top=14, bottom=14),
+        dense=True,
+        content_padding=ft.Padding(left=14, right=10, top=10, bottom=10),
         text_size=14,
         expand=True,
     )
