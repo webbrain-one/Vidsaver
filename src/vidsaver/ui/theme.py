@@ -2,6 +2,20 @@ from dataclasses import dataclass
 
 import flet as ft
 
+FONT_HEADLINE = "Space Grotesk"
+FONT_HEADLINE_BOLD = "Space Grotesk Bold"
+FONT_BODY = "Inter"
+FONT_BODY_MEDIUM = "Inter Medium"
+FONT_BODY_SEMIBOLD = "Inter SemiBold"
+
+FONT_REGISTRATION = {
+    FONT_HEADLINE: "/fonts/SpaceGrotesk-SemiBold.ttf",
+    FONT_HEADLINE_BOLD: "/fonts/SpaceGrotesk-Bold.ttf",
+    FONT_BODY: "/fonts/Inter-Regular.ttf",
+    FONT_BODY_MEDIUM: "/fonts/Inter-Medium.ttf",
+    FONT_BODY_SEMIBOLD: "/fonts/Inter-SemiBold.ttf",
+}
+
 
 @dataclass(frozen=True)
 class Palette:
@@ -79,7 +93,7 @@ def headline_lg(palette: Palette, color: str | None = None) -> ft.TextStyle:
         weight=ft.FontWeight.W_700,
         color=color or palette.text,
         letter_spacing=-0.4,
-        font_family="Space Grotesk",
+        font_family=FONT_HEADLINE_BOLD,
     )
 
 
@@ -88,7 +102,7 @@ def headline_md(palette: Palette, color: str | None = None) -> ft.TextStyle:
         size=18,
         weight=ft.FontWeight.W_700,
         color=color or palette.text,
-        font_family="Space Grotesk",
+        font_family=FONT_HEADLINE_BOLD,
     )
 
 
@@ -97,16 +111,16 @@ def headline_sm(palette: Palette, color: str | None = None) -> ft.TextStyle:
         size=15,
         weight=ft.FontWeight.W_600,
         color=color or palette.text,
-        font_family="Space Grotesk",
+        font_family=FONT_HEADLINE,
     )
 
 
 def body_md(palette: Palette, color: str | None = None) -> ft.TextStyle:
-    return ft.TextStyle(size=14, weight=ft.FontWeight.W_400, color=color or palette.text)
+    return ft.TextStyle(size=14, weight=ft.FontWeight.W_400, color=color or palette.text, font_family=FONT_BODY)
 
 
 def body_sm(palette: Palette, color: str | None = None) -> ft.TextStyle:
-    return ft.TextStyle(size=12, weight=ft.FontWeight.W_400, color=color or palette.text)
+    return ft.TextStyle(size=12, weight=ft.FontWeight.W_400, color=color or palette.text, font_family=FONT_BODY)
 
 
 def label_sm(palette: Palette, color: str | None = None) -> ft.TextStyle:
@@ -115,11 +129,13 @@ def label_sm(palette: Palette, color: str | None = None) -> ft.TextStyle:
         weight=ft.FontWeight.W_600,
         color=color or palette.text_muted,
         letter_spacing=0.4,
+        font_family=FONT_BODY_SEMIBOLD,
     )
 
 
 def build_theme(palette: Palette) -> ft.Theme:
     return ft.Theme(
+        font_family=FONT_BODY,
         color_scheme=ft.ColorScheme(
             primary=palette.accent,
             on_primary=palette.on_accent,
@@ -151,6 +167,7 @@ def build_theme(palette: Palette) -> ft.Theme:
 
 
 def apply_page_theme(page: ft.Page, theme_setting: str) -> None:
+    page.fonts = dict(FONT_REGISTRATION)
     page.theme = build_theme(LIGHT)
     page.dark_theme = build_theme(DARK)
     page.theme_mode = theme_mode_from_setting(theme_setting)
