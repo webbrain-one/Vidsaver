@@ -36,12 +36,17 @@ class AppContext:
         if not media_store.initialize(self.page):
             print(f"[VidSaver] MediaStore unavailable: {media_store.init_error}")
         elif self.paths.is_android_device:
-            status = await media_store.check_permissions()
-            if status is not None and not getattr(status, "all_granted", True):
-                status = await media_store.request_permissions()
-                if status is not None and not getattr(status, "all_granted", False):
-                    media_store.available = False
-                    print("[VidSaver] Media permissions were not granted.")
+            try:
+                status = await asyncio.wait_for(media_store.check_permissions(), timeout=2.0)
+                if status is not None and not getattr(status, "all_granted", True):
+                    status = await asyncio.wait_for(media_store.request_permissions(), timeout=2.0)
+                    if status is not None and not getattr(status, "all_granted", False):
+                        media_store.available = False
+                        print("[VidSaver] Media permissions were not granted.")
+            except TimeoutError:
+                pass
+            except Exception as exc:
+                print(f"[VidSaver] Permissions check error: {exc}")
         self.media_store = media_store
 
         repository = MetadataRepository(self.paths.metadata_path)

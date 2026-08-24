@@ -161,11 +161,15 @@ def RootView(ctx: AppContext):
             spacing=0,
             expand=True,
         )
-        return ft.Container(content=body, expand=True, bgcolor=palette.window_bg)
     else:
         ctx.page.navigation_bar = navigation_bar_for(route, navigate)
-        root_content = ft.Container(content=content_view, expand=True, bgcolor=palette.window_bg)
-        return ft.SafeArea(content=root_content, top=True, bottom=False)
+        body = ft.Container(
+            content=content_view,
+            padding=ft.Padding.only(top=36),
+            expand=True,
+        )
+
+    return ft.Container(content=body, expand=True, bgcolor=palette.window_bg)
 
 
 def _toast(page: ft.Page, message: str, is_error: bool) -> None:

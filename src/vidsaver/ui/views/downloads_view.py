@@ -35,13 +35,16 @@ def DownloadsView(
 
     async def load_data():
         try:
-            await sync_with_store()
-        except Exception as exc:
-            print(f"[VidSaver] library sync failed: {exc}")
-        try:
             set_items(ctx.metadata.get_items())
         except Exception as exc:
             print(f"[VidSaver] library load failed: {exc}")
+        try:
+            await asyncio.wait_for(sync_with_store(), timeout=1.5)
+            set_items(ctx.metadata.get_items())
+        except TimeoutError:
+            pass
+        except Exception as exc:
+            print(f"[VidSaver] library sync failed: {exc}")
 
     async def sync_with_store():
         if ctx.paths is None or not ctx.paths.is_android_device:

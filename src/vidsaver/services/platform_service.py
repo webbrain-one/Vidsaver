@@ -55,7 +55,13 @@ async def resolve_paths(package_dir: str, page: ft.Page | None) -> PlatformPaths
 
     if android:
         try:
-            temp_dir = await page.storage_paths.get_temporary_directory()
+            if hasattr(ft, "StoragePaths"):
+                sp = ft.StoragePaths()
+                temp_dir = await sp.get_temporary_directory()
+            elif hasattr(page, "storage_paths"):
+                temp_dir = await page.storage_paths.get_temporary_directory()
+            else:
+                temp_dir = fallback_temp_directory()
         except Exception:
             temp_dir = fallback_temp_directory()
         staging_dir = os.path.join(temp_dir, ANDROID_STAGING_DIRNAME)
