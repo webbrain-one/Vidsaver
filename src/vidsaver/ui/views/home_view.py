@@ -5,6 +5,7 @@ import flet as ft
 from vidsaver.models.download import DownloadStatus
 from vidsaver.models.platform import PLATFORMS
 from vidsaver.ui.components.media_card import download_progress_card, media_card
+from vidsaver.ui.components.url_input import url_input
 from vidsaver.ui.theme import Palette, body_sm, current_palette, headline_lg, label_sm
 
 
@@ -16,7 +17,6 @@ def HomeView(ctx, active_task, refresh_tick: int, palette_tick: int = 0, on_play
     recent_items, set_recent_items = ft.use_state([])
 
     busy = active_task is not None and not DownloadStatus.is_terminal(active_task.status)
-
     auto_paste = ctx.settings.auto_paste
 
     async def try_paste_clipboard():
@@ -118,13 +118,13 @@ def HomeView(ctx, active_task, refresh_tick: int, palette_tick: int = 0, on_play
                     ],
                     spacing=4,
                 ),
-                ft.TextField(
+                url_input(
+                    palette=palette,
                     value=url,
-                    on_change=lambda e: set_url(e.control.value),
+                    on_change=set_url,
+                    on_submit=submit,
+                    on_paste=lambda: asyncio.create_task(try_paste_clipboard()),
                     on_focus=lambda e: asyncio.create_task(on_url_focus(e)),
-                    on_submit=lambda e: submit(),
-                    label="Paste video link",
-                    prefix_icon=ft.Icons.LINK,
                     disabled=busy,
                 ),
                 ft.Button(
@@ -140,7 +140,9 @@ def HomeView(ctx, active_task, refresh_tick: int, palette_tick: int = 0, on_play
                     on_click=lambda e: submit(),
                 ),
                 progress_section,
-                ft.Text(status_text, size=12, color=palette.text_muted),
+                ft.Text(status_text, size=12, color=palette.text_muted)
+                if status_text
+                else ft.Container(height=0),
                 platform_chips,
                 *recent_section_controls,
             ],

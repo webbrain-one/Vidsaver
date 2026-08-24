@@ -2,6 +2,7 @@ import flet as ft
 
 from vidsaver.config.settings import THEME_MODES
 from vidsaver.ui.theme import Palette, body_sm, current_palette, headline_md, label_sm
+from vidsaver.ui.views.about_view import about_card
 
 THEME_LABELS = {"system": "System", "light": "Light", "dark": "Dark"}
 
@@ -51,30 +52,6 @@ def SettingsView(ctx, palette_tick: int = 0):
             spacing=8,
         )
 
-    about_card = ft.Container(
-        content=ft.Column(
-            controls=[
-                ft.Row(
-                    controls=[
-                        ft.Icon(ft.Icons.DOWNLOAD_OUTLINED, color=palette.accent, size=28),
-                        ft.Text("Vidsaver", style=headline_md(palette)),
-                    ],
-                    spacing=10,
-                ),
-                ft.Text("Version 2.0.0", size=12, color=palette.text_muted),
-                ft.Text(
-                    "Save videos from your favorite platforms straight to your gallery. "
-                    "Made with love by Fazi Gondal.",
-                    style=body_sm(palette, palette.text_muted),
-                ),
-            ],
-            spacing=6,
-        ),
-        bgcolor=palette.surface_elevated,
-        border_radius=16,
-        padding=18,
-    )
-
     return ft.Column(
         controls=[
             ft.Text("Settings", style=headline_md(palette)),
@@ -104,7 +81,7 @@ def SettingsView(ctx, palette_tick: int = 0):
                     padding=ft.Padding(left=16, right=12, top=12, bottom=12),
                 ),
             ),
-            section("About", about_card),
+            section("About", about_card(palette)),
         ],
         spacing=18,
         scroll=ft.ScrollMode.ADAPTIVE,
