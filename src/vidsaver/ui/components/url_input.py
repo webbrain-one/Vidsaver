@@ -63,11 +63,11 @@ def url_input(
         border_color=palette.border_subtle,
         focused_border_color=palette.accent,
         bgcolor=palette.surface_inset,
-        border_radius=12,
+        border_radius=10,
+        height=42,
         dense=True,
-        content_padding=ft.Padding(left=14, right=10, top=10, bottom=10),
-        text_size=14,
-        expand=True,
+        content_padding=ft.Padding(left=12, right=8, top=0, bottom=0),
+        text_size=13,
     )
 
     return ft.Container(content=text_field)
