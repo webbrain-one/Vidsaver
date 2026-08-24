@@ -34,6 +34,21 @@ class PlatformPaths:
         self.cookies_path = cookies_path
 
 
+def find_cookies_path(package_dir: str) -> str:
+    candidates = [
+        os.path.join(package_dir, COOKIES_FILENAME),
+        os.path.join(os.path.dirname(package_dir), COOKIES_FILENAME),
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", COOKIES_FILENAME),
+        os.path.join(os.getcwd(), "src", COOKIES_FILENAME),
+        os.path.join(os.getcwd(), COOKIES_FILENAME),
+    ]
+    for candidate in candidates:
+        norm = os.path.abspath(candidate)
+        if os.path.isfile(norm):
+            return norm
+    return os.path.join(package_dir, COOKIES_FILENAME)
+
+
 async def resolve_paths(package_dir: str, page: ft.Page | None) -> PlatformPaths:
     android = bool(page and is_android(page))
     metadata_path = os.path.join(data_directory(), "metadata.json")
@@ -53,7 +68,7 @@ async def resolve_paths(package_dir: str, page: ft.Page | None) -> PlatformPaths
     if not android:
         os.makedirs(download_dir, exist_ok=True)
 
-    cookies_path = os.path.join(package_dir, COOKIES_FILENAME)
+    cookies_path = find_cookies_path(package_dir)
     return PlatformPaths(
         is_android_device=android,
         metadata_path=metadata_path,

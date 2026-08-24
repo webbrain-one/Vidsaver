@@ -11,7 +11,7 @@ from vidsaver.services.media_store_service import create_media_store_service
 from vidsaver.services.metadata_service import MetadataService
 from vidsaver.services.platform_service import PlatformPaths, resolve_paths
 
-APP_ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+APP_ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
 class AppContext:
