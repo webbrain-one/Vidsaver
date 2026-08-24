@@ -13,10 +13,19 @@ from vidsaver.repositories.metadata_repository import MetadataRepository
 from vidsaver.services.download_service import (
     DownloadService,
     ProgressReporter,
+    build_ydl_opts,
     clean_ansi,
     collect_downloaded_paths,
 )
 from vidsaver.services.platform_service import PlatformPaths
+
+
+def test_build_ydl_opts_hd_and_clean_title():
+    opts = build_ydl_opts("/tmp/downloads", "/tmp/cookies.txt", lambda d: None)
+    assert "%(title)s.%(ext)s" in opts["outtmpl"]
+    assert "[%(id)s]" not in opts["outtmpl"]
+    assert "bestvideo" in opts["format"]
+    assert opts["merge_output_format"] == "mp4"
 
 
 def test_clean_ansi():

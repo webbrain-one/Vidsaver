@@ -66,11 +66,12 @@ def collect_downloaded_paths(info) -> list[str]:
 
 def build_ydl_opts(target_dir: str, cookie_path: str, progress_hook) -> dict:
     return {
-        "outtmpl": os.path.join(target_dir, "%(title).80s [%(id)s].%(ext)s"),
+        "outtmpl": os.path.join(target_dir, "%(title)s.%(ext)s"),
         "progress_hooks": [progress_hook],
         "cookiefile": cookie_path,
         "updatetime": False,
-        "format": "b[ext=mp4]/b",
+        "format": "bestvideo[ext=mp4]+bestaudio[ext=m4a]/bestvideo+bestaudio/best[ext=mp4]/best",
+        "merge_output_format": "mp4",
         "writesubtitles": False,
         "writeautomaticsub": False,
         "writethumbnail": False,
