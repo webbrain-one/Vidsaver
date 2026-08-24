@@ -52,39 +52,42 @@ def SettingsView(ctx, palette_tick: int = 0):
             spacing=8,
         )
 
-    return ft.Column(
-        controls=[
-            ft.Text("Settings", style=headline_md(palette)),
-            section("Appearance", theme_selector),
-            section(
-                "Behavior",
-                ft.Container(
-                    content=ft.Row(
-                        controls=[
-                            ft.Column(
-                                controls=[
-                                    ft.Text("Auto-paste links", size=14, color=palette.text),
-                                    ft.Text(
-                                        "Detect copied video links automatically",
-                                        style=body_sm(palette, palette.text_muted),
-                                    ),
-                                ],
-                                spacing=2,
-                                expand=True,
-                            ),
-                            ft.Switch(value=auto_paste, on_change=on_auto_paste_changed),
-                        ],
-                        alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
+    return ft.Container(
+        content=ft.Column(
+            controls=[
+                ft.Text("Settings", style=headline_md(palette)),
+                section("Appearance", theme_selector),
+                section(
+                    "Behavior",
+                    ft.Container(
+                        content=ft.Row(
+                            controls=[
+                                ft.Column(
+                                    controls=[
+                                        ft.Text("Auto-paste links", size=14, color=palette.text),
+                                        ft.Text(
+                                            "Detect copied video links automatically",
+                                            style=body_sm(palette, palette.text_muted),
+                                        ),
+                                    ],
+                                    spacing=2,
+                                    expand=True,
+                                ),
+                                ft.Switch(value=auto_paste, on_change=on_auto_paste_changed),
+                            ],
+                            alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
+                        ),
+                        bgcolor=palette.surface_elevated,
+                        border_radius=16,
+                        padding=ft.Padding(left=16, right=12, top=12, bottom=12),
                     ),
-                    bgcolor=palette.surface_elevated,
-                    border_radius=16,
-                    padding=ft.Padding(left=16, right=12, top=12, bottom=12),
                 ),
-            ),
-            section("About", about_card(palette)),
-        ],
-        spacing=18,
-        scroll=ft.ScrollMode.ADAPTIVE,
-        expand=True,
+                section("About", about_card(palette)),
+            ],
+            spacing=18,
+            scroll=ft.ScrollMode.ADAPTIVE,
+            expand=True,
+        ),
         padding=ft.Padding(left=24, right=24, top=20, bottom=24),
+        expand=True,
     )

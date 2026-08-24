@@ -33,13 +33,16 @@ def about_card(palette: Palette) -> ft.Container:
 @ft.component
 def AboutView(ctx, palette_tick: int = 0):
     palette: Palette = current_palette(ctx.page)
-    return ft.Column(
-        controls=[
-            ft.Text("About", style=headline_lg(palette)),
-            about_card(palette),
-        ],
-        spacing=18,
-        scroll=ft.ScrollMode.ADAPTIVE,
-        expand=True,
+    return ft.Container(
+        content=ft.Column(
+            controls=[
+                ft.Text("About", style=headline_lg(palette)),
+                about_card(palette),
+            ],
+            spacing=18,
+            scroll=ft.ScrollMode.ADAPTIVE,
+            expand=True,
+        ),
         padding=ft.Padding(left=24, right=24, top=20, bottom=24),
+        expand=True,
     )

@@ -184,10 +184,13 @@ def DownloadsView(
         body_controls.append(filter_row)
     body_controls.append(content)
 
-    return ft.Column(
-        controls=body_controls,
-        horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
-        spacing=10,
-        expand=True,
+    return ft.Container(
+        content=ft.Column(
+            controls=body_controls,
+            horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
+            spacing=10,
+            expand=True,
+        ),
         padding=ft.Padding(left=16, right=16, top=20, bottom=12),
+        expand=True,
     )
