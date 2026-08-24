@@ -151,7 +151,7 @@ def RootView(ctx: AppContext):
                 navigation_rail_for(route, navigate, palette),
                 ft.VerticalDivider(width=1, color=palette.border_subtle),
                 ft.Container(
-                    content=ft.SafeArea(content=content_view, bottom=False),
+                    content=content_view,
                     expand=True,
                 ),
             ],
@@ -162,7 +162,7 @@ def RootView(ctx: AppContext):
         body = ft.Column(
             controls=[
                 ft.Container(
-                    content=ft.SafeArea(content=content_view, bottom=False),
+                    content=ft.SafeArea(content=content_view, bottom=False, expand=True),
                     expand=True,
                 ),
                 navigation_bar_for(route, navigate),
