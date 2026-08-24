@@ -111,16 +111,19 @@ def RootView(ctx: AppContext):
     wide = effective_width >= WIDE_LAYOUT_BREAKPOINT
     route = route_state.route
 
+    palette = current_palette(ctx.page)
+
     from vidsaver.ui.views.downloads_view import DownloadsView
     from vidsaver.ui.views.home_view import HomeView
     from vidsaver.ui.views.player_view import PlayerView
     from vidsaver.ui.views.settings_view import SettingsView
 
     if route == Route.PLAYER:
-        content = ft.SafeArea(
-            content=PlayerView(ctx, route_state.data, on_close=go_back), expand=True
+        return ft.Container(
+            content=PlayerView(ctx, route_state.data, on_close=go_back),
+            expand=True,
+            bgcolor=palette.window_bg,
         )
-        return content
 
     if route == Route.DOWNLOADS:
         content_view = DownloadsView(
@@ -143,8 +146,6 @@ def RootView(ctx: AppContext):
             on_play=play_item,
         )
 
-    palette = current_palette(ctx.page)
-
     if wide:
         body = ft.Row(
             controls=[
@@ -162,7 +163,7 @@ def RootView(ctx: AppContext):
         body = ft.Column(
             controls=[
                 ft.Container(
-                    content=ft.SafeArea(content=content_view, bottom=False, expand=True),
+                    content=content_view,
                     expand=True,
                 ),
                 navigation_bar_for(route, navigate),
