@@ -1,25 +1,19 @@
-"""
-player.py — Declarative video player view.
-"""
-
-import os
 import flet as ft
 import flet_video as ftv
 
+from vidsaver.models.media import MediaItem
+from vidsaver.ui.theme import current_palette
+
 
 @ft.component
-def PlayerView(file_path: str, on_close):
-    """
-    Declarative full-screen video player view.
-    Handles its own lifecycle and unmounts cleanly when removed from the tree.
-    """
-    file_name = os.path.basename(file_path)
-    
-    # Initialize the video control with the specified media
+def PlayerView(ctx, item: MediaItem, on_close):
+    palette = current_palette(ctx.page)
+    playable_uri = item.playable_uri
+
     video_control = ftv.Video(
         expand=True,
         autoplay=True,
-        playlist=[ftv.VideoMedia(file_path)]
+        playlist=[ftv.VideoMedia(playable_uri)],
     )
 
     return ft.Container(
@@ -28,7 +22,7 @@ def PlayerView(file_path: str, on_close):
                 ft.Row(
                     controls=[
                         ft.Text(
-                            value=file_name,
+                            value=item.title,
                             weight=ft.FontWeight.BOLD,
                             size=16,
                             expand=True,
@@ -37,7 +31,8 @@ def PlayerView(file_path: str, on_close):
                         ),
                         ft.IconButton(
                             icon=ft.Icons.CLOSE,
-                            icon_color=ft.Colors.RED_ACCENT_400,
+                            icon_color=palette.error,
+                            tooltip="Close player",
                             on_click=on_close,
                         ),
                     ],
@@ -48,10 +43,12 @@ def PlayerView(file_path: str, on_close):
                     content=video_control,
                     expand=True,
                     bgcolor=ft.Colors.BLACK,
+                    border_radius=12,
+                    clip_behavior=ft.ClipBehavior.HARD_EDGE,
                 ),
             ],
             expand=True,
         ),
-        padding=ft.Padding(left=10, right=10, top=8, bottom=30),
+        padding=ft.Padding(left=10, right=10, top=8, bottom=24),
         expand=True,
     )
