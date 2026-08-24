@@ -51,8 +51,4 @@ def navigation_rail_for(active: Route, on_select, palette: Palette) -> ft.Naviga
             )
             for _, icon, selected_icon, label in _RAIL_ITEMS
         ],
-        leading=ft.Container(
-            content=ft.Icon(ft.Icons.DOWNLOAD_OUTLINED, color=palette.accent, size=28),
-            padding=ft.Padding.only(top=8, bottom=12),
-        ),
     )
