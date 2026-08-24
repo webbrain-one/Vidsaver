@@ -147,7 +147,7 @@ def HomeView(ctx, active_task, refresh_tick: int, palette_tick: int = 0, on_play
             ],
             spacing=14,
             horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
-            scroll=ft.ScrollMode.ADAPTIVE,
+            scroll=ft.ScrollMode.HIDDEN,
             expand=True,
         ),
         padding=ft.Padding(left=24, right=24, top=24, bottom=24),

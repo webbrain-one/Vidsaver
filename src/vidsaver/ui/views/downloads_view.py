@@ -163,7 +163,7 @@ def DownloadsView(
                     run_spacing=8,
                 )
             ],
-            scroll=ft.ScrollMode.ADAPTIVE,
+            scroll=ft.ScrollMode.HIDDEN,
             expand=True,
         )
     else:

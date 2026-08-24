@@ -85,7 +85,7 @@ def SettingsView(ctx, palette_tick: int = 0):
                 section("About", about_card(palette)),
             ],
             spacing=18,
-            scroll=ft.ScrollMode.ADAPTIVE,
+            scroll=ft.ScrollMode.HIDDEN,
             expand=True,
         ),
         padding=ft.Padding(left=24, right=24, top=20, bottom=24),
