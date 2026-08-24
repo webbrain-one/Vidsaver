@@ -71,7 +71,7 @@ def RootView(ctx: AppContext):
     def go_back():
         navigate(Route.HOME)
 
-    def on_resized(e):
+    def on_resize_event(e):
         width = getattr(e, "width", None) or getattr(ctx.page, "width", 0)
         if width:
             set_viewport_width(int(width))
@@ -93,8 +93,9 @@ def RootView(ctx: AppContext):
         toast_subs_ref.current = [
             ctx.bus.subscribe(NotifyUser, lambda e: _toast(ctx.page, e.message, e.is_error)),
         ]
-        old_resized_ref.current = ctx.page.on_resized
-        ctx.page.on_resized = on_resized
+        if hasattr(ctx.page, "on_resize"):
+            old_resized_ref.current = ctx.page.on_resize
+            ctx.page.on_resize = on_resize_event
 
     def teardown_subscriptions():
         for unsubscribe in event_subs_ref.current or []:
@@ -102,7 +103,7 @@ def RootView(ctx: AppContext):
         for unsubscribe in toast_subs_ref.current or []:
             unsubscribe()
         if old_resized_ref.current is not None:
-            ctx.page.on_resized = old_resized_ref.current
+            ctx.page.on_resize = old_resized_ref.current
 
     ft.use_effect(setup_subscriptions, dependencies=[], cleanup=teardown_subscriptions)
 
