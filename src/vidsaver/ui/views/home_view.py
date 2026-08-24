@@ -84,7 +84,6 @@ def HomeView(ctx, active_task, refresh_tick: int, palette_tick: int = 0, on_play
         ],
         spacing=8,
         wrap=True,
-        scroll=ft.ScrollMode.AUTO,
     )
 
     progress_section = (

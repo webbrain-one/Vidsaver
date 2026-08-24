@@ -129,7 +129,7 @@ def DownloadsView(
                 for value in chip_values
             ],
             spacing=8,
-            scroll=ft.ScrollMode.AUTO,
+            wrap=True,
         )
 
     if not items:

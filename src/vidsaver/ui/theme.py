@@ -159,9 +159,11 @@ def build_theme(palette: Palette) -> ft.Theme:
             error=palette.error,
         ),
         scrollbar_theme=ft.ScrollbarTheme(
-            thickness=6,
+            thickness=4,
             radius=4,
             interactive=True,
+            thumb_visibility=False,
+            track_visibility=False,
         ),
         navigation_bar_theme=ft.NavigationBarTheme(
             bgcolor=palette.nav_bar_bg,

@@ -60,6 +60,7 @@ def navigation_rail_for(
         on_change=lambda e: on_select(_get_selected_route(e)),
         min_extended_width=180,
         extended=True,
+        bgcolor=palette.surface_base if palette else None,
         destinations=[
             ft.NavigationRailDestination(
                 icon=icon,
