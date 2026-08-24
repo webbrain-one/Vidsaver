@@ -22,6 +22,18 @@ def DownloadsView(
     palette: Palette = current_palette(ctx.page)
     items, set_items = ft.use_state([])
     deleting_item, set_deleting_item = ft.use_state(None)
+    platform_filter, set_platform_filter = ft.use_state(None)
+
+    available_platforms: list[str] = []
+    for item in items:
+        if item.platform and item.platform not in available_platforms:
+            available_platforms.append(item.platform)
+
+    filtered_items = [
+        item
+        for item in items
+        if platform_filter is None or item.platform == platform_filter
+    ]
 
     async def load_data():
         try:
@@ -95,6 +107,32 @@ def DownloadsView(
         ]
     )
 
+    filter_row = None
+    if available_platforms:
+        chip_values = [None] + available_platforms
+        filter_row = ft.Row(
+            controls=[
+                ft.Container(
+                    content=ft.Text(
+                        value if value else "All",
+                        size=12,
+                        weight=ft.FontWeight.W_600 if platform_filter == value else ft.FontWeight.W_400,
+                        color=(
+                            palette.on_accent if platform_filter == value else palette.text_muted
+                        ),
+                    ),
+                    bgcolor=palette.accent if platform_filter == value else palette.surface_inset,
+                    border_radius=999,
+                    padding=ft.Padding(left=14, right=14, top=6, bottom=6),
+                    ink=True,
+                    on_click=lambda e, v=value: set_platform_filter(v),
+                )
+                for value in chip_values
+            ],
+            spacing=8,
+            scroll=ft.ScrollMode.AUTO,
+        )
+
     if not items:
         content = empty_state(
             palette,
@@ -102,7 +140,14 @@ def DownloadsView(
             "No downloads yet",
             "Download your first video and it will appear here.",
         )
-    elif wide and len(items) > 2:
+    elif not filtered_items:
+        content = empty_state(
+            palette,
+            ft.Icons.FILTER_ALT_OFF,
+            "Nothing here",
+            f'No downloads from "{platform_filter}" yet.',
+        )
+    elif wide and len(filtered_items) > 2:
         content = ft.Column(
             controls=[
                 ft.ResponsiveRow(
@@ -113,7 +158,7 @@ def DownloadsView(
                             ),
                             col={"xs": 12, "sm": 6, "md": 4},
                         )
-                        for item in items
+                        for item in filtered_items
                     ],
                     spacing=8,
                     run_spacing=8,
@@ -127,7 +172,7 @@ def DownloadsView(
             ref=list_ref,
             controls=[
                 media_card(palette, item, on_play=on_play, on_delete=set_deleting_item)
-                for item in items
+                for item in filtered_items
             ],
             expand=True,
             spacing=6,
@@ -135,8 +180,13 @@ def DownloadsView(
             on_scroll=lambda e: on_scroll_change(e.pixels) if on_scroll_change else None,
         )
 
+    body_controls = [header]
+    if filter_row is not None:
+        body_controls.append(filter_row)
+    body_controls.append(content)
+
     return ft.Column(
-        controls=[header, content],
+        controls=body_controls,
         horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
         spacing=10,
         expand=True,

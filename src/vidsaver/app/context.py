@@ -37,6 +37,13 @@ class AppContext:
         media_store = create_media_store_service(self.paths.is_android_device)
         if not media_store.initialize(self.page):
             print(f"[VidSaver] MediaStore unavailable: {media_store.init_error}")
+        elif self.paths.is_android_device:
+            status = await media_store.check_permissions()
+            if status is not None and not getattr(status, "all_granted", True):
+                status = await media_store.request_permissions()
+                if status is not None and not getattr(status, "all_granted", False):
+                    media_store.available = False
+                    print("[VidSaver] Media permissions were not granted.")
         self.media_store = media_store
 
         repository = MetadataRepository(self.paths.metadata_path)
@@ -65,4 +72,4 @@ def run_bus(context: AppContext) -> None:
     loop.create_task(context.bus.pump())
 
 
-__all__ = ["AppContext", "create_context", "run_bus"]
+__all__ = ["AppContext", "run_bus"]

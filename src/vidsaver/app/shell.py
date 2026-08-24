@@ -31,10 +31,21 @@ class AppShell:
 
         apply_page_theme(page, self.ctx.settings.theme_mode)
 
+        if not self.ctx_is_android():
+            page.window.width = 1100
+            page.window.height = 760
+            page.window.min_width = 420
+            page.window.min_height = 640
+
         await self.ctx.initialize()
         run_bus(self.ctx)
 
         page.render(RootView, ctx=self.ctx)
+
+    def ctx_is_android(self) -> bool:
+        import sys
+
+        return sys.platform == "android"
 
 
 @ft.component

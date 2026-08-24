@@ -56,6 +56,24 @@ class AndroidMediaStoreService(_BaseMediaStoreService):
     def scanner(self):
         return self._scanner
 
+    async def check_permissions(self):
+        if self._scanner is None:
+            return None
+        try:
+            return await self._scanner.check_permissions()
+        except Exception as exc:
+            print(f"[VidSaver] check_permissions failed: {exc}")
+            return None
+
+    async def request_permissions(self):
+        if self._scanner is None:
+            return None
+        try:
+            return await self._scanner.request_permissions()
+        except Exception as exc:
+            print(f"[VidSaver] request_permissions failed: {exc}")
+            return None
+
     async def save_video(self, file_path: str, file_name: str):
         if self._scanner is None:
             from flet_media_scanner.media_scanner import SaveResult
